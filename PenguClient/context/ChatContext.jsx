@@ -33,6 +33,7 @@ export const ChatProvider = ({children}) =>{
     //function to get messages for selected user
     const getMessages = async(userId)=>{
         try{
+            setMessages([]);
             const {data} = await axios.get(`/api/messages/${userId}`);
             if(data.success){
                 setMessages(data.messages);
